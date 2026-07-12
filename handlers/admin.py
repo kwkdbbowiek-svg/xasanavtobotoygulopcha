@@ -335,11 +335,31 @@ async def ls_video(m: Message, state: FSMContext):
 @router.message(LS.content, F.audio)
 async def ls_audio(m: Message, state: FSMContext):
     if not await chk(m.from_user.id): return
-    data = await state.get_data()
+    data  = await state.get_data()
     items = data.get("items", [])
     items.append({"t": "audio", "f": m.audio.file_id})
     await state.update_data(items=items)
     await m.answer(f"✅ Audio ({len(items)} ta). Davom eting yoki /done")
+
+
+@router.message(LS.content, F.voice)
+async def ls_voice(m: Message, state: FSMContext):
+    if not await chk(m.from_user.id): return
+    data  = await state.get_data()
+    items = data.get("items", [])
+    items.append({"t": "voice", "f": m.voice.file_id})
+    await state.update_data(items=items)
+    await m.answer(f"✅ Ovozli xabar ({len(items)} ta). Davom eting yoki /done")
+
+
+@router.message(LS.content, F.document)
+async def ls_doc(m: Message, state: FSMContext):
+    if not await chk(m.from_user.id): return
+    data  = await state.get_data()
+    items = data.get("items", [])
+    items.append({"t": "document", "f": m.document.file_id})
+    await state.update_data(items=items)
+    await m.answer(f"✅ Fayl ({len(items)} ta). Davom eting yoki /done")
 
 
 @router.message(LS.content, F.text)

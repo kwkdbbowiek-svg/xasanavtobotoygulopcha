@@ -121,6 +121,14 @@ async def deliver(bot: Bot, cid: int, lesson, contents):
     for a in audios:
         await _safe(bot.send_audio, cid, audio=a["file_id"])
 
+    # Voice xabarlar
+    for v in [c for c in contents if c["media_type"] == "voice"]:
+        await _safe(bot.send_voice, cid, voice=v["file_id"])
+
+    # Fayllar
+    for d in [c for c in contents if c["media_type"] == "document"]:
+        await _safe(bot.send_document, cid, document=d["file_id"])
+
 
 async def _msg(bot, cid, text):
     await _safe(bot.send_message, cid, text=text)
